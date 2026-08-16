@@ -19,7 +19,8 @@ body { margin:0; padding:32px 16px; background:#e9e7e0; font-family:-apple-syste
 .transit { position:absolute; transform:translate(-50%,-50%); width:17px; height:17px; border-radius:50%; background:#185FA5; border:2px solid #fff; color:#fff; font-size:9px; font-weight:500; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; box-shadow:0 1px 3px rgba(0,0,0,0.25); }
 .transit.pending { background:#8a897f; }
 .tip { position:absolute; left:50%; transform:translateX(-50%); width:220px; background:#ffffff; border:1px solid #ddd; border-radius:8px; padding:10px 12px; opacity:0; pointer-events:none; transition:opacity .12s; z-index:3; box-shadow:0 2px 10px rgba(0,0,0,0.12); }
-.pin:hover + .tip, .pin:focus + .tip, .transit:hover + .tip, .transit:focus + .tip { opacity:1; }
+.tip.pinned { opacity:1; pointer-events:auto; }
+.pin:hover + .tip, .pin:focus + .tip, .transit:hover + .tip, .transit:focus + .tip, .tip:hover { opacity:1; pointer-events:auto; }
 .tip .nm { font-size:14px; font-weight:600; color:#1a1a18; margin:0 0 4px; }
 .tip .dt { font-size:12px; color:#6b6a63; margin:0 0 6px; }
 .tip .ad { font-size:12px; color:#6b6a63; margin:0 0 6px; }
@@ -56,8 +57,8 @@ svg.routes { position:absolute; top:0; left:0; width:100%; height:100%; z-index:
 <line x1="210.9" y1="1090.3" x2="181.6" y2="923.7" stroke="#B23A26" stroke-width="4" marker-end="url(#arrowhead)" opacity="0.85" />
 <line x1="185.7" y1="892.8" x2="319.3" y2="647.8" stroke="#B23A26" stroke-width="4" marker-end="url(#arrowhead)" opacity="0.85" />
 </svg>
-<div class="pin" tabindex="0" style="left:42.94%;top:46.33%">1</div>
-<div class="tip" style="left:42.94%;top:calc(46.33% + 22px)">
+<div class="pin" tabindex="0" onclick="toggleTip('tip-1')" style="left:42.94%;top:46.33%">1</div>
+<div class="tip" id="tip-1" style="left:42.94%;top:calc(46.33% + 22px)">
 <p class="nm">1. Bangkok — Social Pod Khao San Hostel</p>
 <p class="dt">18 sep - 20 sep 2026</p>
 <p class="ad">188/10-11 Chakrabongse Road, Talat Yot</p>
@@ -65,8 +66,8 @@ svg.routes { position:absolute; top:0; left:0; width:100%; height:100%; z-index:
 
 <a href="https://www.booking.com/hotel/th/social-pod-khao-san-hostel.html" target="_blank" rel="noopener">Detalles del alojamiento &#8599;</a>
 </div>
-<div class="pin" tabindex="0" style="left:30.61%;top:22.15%">2</div>
-<div class="tip" style="left:30.61%;top:calc(22.15% + 22px)">
+<div class="pin" tabindex="0" onclick="toggleTip('tip-2')" style="left:30.61%;top:22.15%">2</div>
+<div class="tip" id="tip-2" style="left:30.61%;top:calc(22.15% + 22px)">
 <p class="nm">2. Chiang Mai — Thapae Gate Lodge</p>
 <p class="dt">20 sep - 24 sep 2026</p>
 <p class="ad">38/7 Moonmuang Rd Soi 2, Phra Sing</p>
@@ -74,8 +75,8 @@ svg.routes { position:absolute; top:0; left:0; width:100%; height:100%; z-index:
 
 <a href="https://www.booking.com/hotel/th/thapae-gate-lodge.html" target="_blank" rel="noopener">Detalles del alojamiento &#8599;</a>
 </div>
-<div class="pin" tabindex="0" style="left:41.5%;top:68.5%">3</div>
-<div class="tip" style="left:41.5%;top:calc(68.5% + 22px)">
+<div class="pin" tabindex="0" onclick="toggleTip('tip-3')" style="left:41.5%;top:68.5%">3</div>
+<div class="tip" id="tip-3" style="left:41.5%;top:calc(68.5% + 22px)">
 <p class="nm">3. Koh Phangan — Coral Resort & Bungalows</p>
 <p class="dt">24 sep - 27 sep 2026</p>
 <p class="ad">70/8 Moo 6, Haad Rin</p>
@@ -83,8 +84,8 @@ svg.routes { position:absolute; top:0; left:0; width:100%; height:100%; z-index:
 
 <a href="https://www.booking.com/hotel/th/coral-bungalows.html" target="_blank" rel="noopener">Detalles del alojamiento &#8599;</a>
 </div>
-<div class="pin" tabindex="0" style="left:35.5%;top:60.0%">4</div>
-<div class="tip" style="left:35.5%;top:calc(60.0% - 130px)">
+<div class="pin" tabindex="0" onclick="toggleTip('tip-4')" style="left:35.5%;top:60.0%">4</div>
+<div class="tip" id="tip-4" style="left:35.5%;top:calc(60.0% - 130px)">
 <p class="nm">4. Koh Tao — Big Fish Resort Koh Tao</p>
 <p class="dt">27 sep - 29 sep 2026</p>
 <p class="ad">19 Moo 3, Chalokbankao</p>
@@ -92,8 +93,8 @@ svg.routes { position:absolute; top:0; left:0; width:100%; height:100%; z-index:
 
 <a href="https://www.booking.com/hotel/th/big-fish-resort-koh-tao.html" target="_blank" rel="noopener">Detalles del alojamiento &#8599;</a>
 </div>
-<div class="pin" tabindex="0" style="left:35.5%;top:79.0%">5</div>
-<div class="tip" style="left:35.5%;top:calc(79.0% - 130px)">
+<div class="pin" tabindex="0" onclick="toggleTip('tip-5')" style="left:35.5%;top:79.0%">5</div>
+<div class="tip" id="tip-5" style="left:35.5%;top:calc(79.0% - 130px)">
 <p class="nm">5. Phi Phi Islands — Sweed Dee Love Hostel</p>
 <p class="dt">29 sep - 04 oct 2026</p>
 <p class="ad">81210 Phi Phi Islands</p>
@@ -101,8 +102,8 @@ svg.routes { position:absolute; top:0; left:0; width:100%; height:100%; z-index:
 <a href="https://www.getyourguide.com/phi-phi-islands-l9477/from-phi-phi-maya-bay-pileh-lagoon-speedboat-tour-t544513/" target="_blank" rel="noopener">Ver tour &#8599;</a>
 <a href="https://www.booking.com/hotel/th/sweed-dee-love-hostel.html" target="_blank" rel="noopener">Detalles del alojamiento &#8599;</a>
 </div>
-<div class="pin" tabindex="0" style="left:30.5%;top:86.0%">6</div>
-<div class="tip" style="left:30.5%;top:calc(86.0% - 130px)">
+<div class="pin" tabindex="0" onclick="toggleTip('tip-6')" style="left:30.5%;top:86.0%">6</div>
+<div class="tip" id="tip-6" style="left:30.5%;top:calc(86.0% - 130px)">
 <p class="nm">6. Koh Lipe — Castaway Resort Koh Lipe</p>
 <p class="dt">04 oct - 06 oct 2026</p>
 <p class="ad">1065 Moo 2 PakNam, Langu</p>
@@ -110,8 +111,8 @@ svg.routes { position:absolute; top:0; left:0; width:100%; height:100%; z-index:
 
 <a href="https://www.booking.com/hotel/th/castaway-resort-koh-lipe.html" target="_blank" rel="noopener">Detalles del alojamiento &#8599;</a>
 </div>
-<div class="pin" tabindex="0" style="left:25.5%;top:70.5%">7</div>
-<div class="tip" style="left:25.5%;top:calc(70.5% + 22px)">
+<div class="pin" tabindex="0" onclick="toggleTip('tip-7')" style="left:25.5%;top:70.5%">7</div>
+<div class="tip" id="tip-7" style="left:25.5%;top:calc(70.5% + 22px)">
 <p class="nm">7. Railay Beach — Blanco Hideout Railay</p>
 <p class="dt">06 oct - 09 oct 2026</p>
 <p class="ad">633 Moo 2 Railay East Beach, Ao Nang</p>
@@ -119,8 +120,8 @@ svg.routes { position:absolute; top:0; left:0; width:100%; height:100%; z-index:
 
 <a href="https://www.booking.com/hotel/th/last-bar-seaview-resort-railay.html" target="_blank" rel="noopener">Detalles del alojamiento &#8599;</a>
 </div>
-<div class="pin" tabindex="0" style="left:46.85%;top:49.18%">8</div>
-<div class="tip" style="left:46.85%;top:calc(49.18% + 22px)">
+<div class="pin" tabindex="0" onclick="toggleTip('tip-8')" style="left:46.85%;top:49.18%">8</div>
+<div class="tip" id="tip-8" style="left:46.85%;top:calc(49.18% + 22px)">
 <p class="nm">8. Bangkok — Dang Derm Khaosan</p>
 <p class="dt">09 oct - 12 oct 2026</p>
 <p class="ad">1 Khaosan Road, Pranakorn</p>
@@ -128,44 +129,58 @@ svg.routes { position:absolute; top:0; left:0; width:100%; height:100%; z-index:
 
 <a href="https://www.booking.com/hotel/th/dang-derm.html" target="_blank" rel="noopener">Detalles del alojamiento &#8599;</a>
 </div>
-<div class="transit" tabindex="0" style="left:36.775%;top:34.239999999999995%">&#9992;</div>
-<div class="tip transittip" style="left:36.775%;top:calc(34.239999999999995% + 18px)">
+<div class="transit" tabindex="0" onclick="toggleTip('ttip-0')" style="left:36.775%;top:34.239999999999995%">&#9992;</div>
+<div class="tip transittip" id="ttip-0" style="left:36.775%;top:calc(34.239999999999995% + 18px)">
 <p class="nm">NokAir DD134</p>
 <ul><li>Vuelo: salida DMK 17:20 &#8594; llegada Chiang Mai CNX 18:35</li></ul>
 </div>
-<div class="transit" tabindex="0" style="left:36.055%;top:45.325%">&#9992;</div>
-<div class="tip transittip" style="left:36.055%;top:calc(45.325% + 18px)">
+<div class="transit" tabindex="0" onclick="toggleTip('ttip-1')" style="left:36.055%;top:45.325%">&#9992;</div>
+<div class="tip transittip" id="ttip-1" style="left:36.055%;top:calc(45.325% + 18px)">
 <p class="nm">AirAsia FD3436 / FD3233 + ferry</p>
 <ul><li>Vuelo: salida Chiang Mai CNX 11:05 &#8594; llegada Surat Thani URT 15:05</li><li>Ferry: salida aeropuerto Surat Thani 16:15 &#8594; llegada Thong Sala, Koh Phangan 20:30</li></ul>
 </div>
-<div class="transit" tabindex="0" style="left:38.5%;top:64.25%">&#9972;</div>
-<div class="tip transittip" style="left:38.5%;top:calc(64.25% + 18px)">
+<div class="transit" tabindex="0" onclick="toggleTip('ttip-2')" style="left:38.5%;top:64.25%">&#9972;</div>
+<div class="tip transittip" id="ttip-2" style="left:38.5%;top:calc(64.25% + 18px)">
 <p class="nm">Lomprayah Ferry Express</p>
 <ul><li>Dom 27 sep: salida 13:05 Thong Sala Pier (Koh Phangan) &#8594; llegada 14:05 Mae Haad (Koh Tao) &#8212; 1h</li></ul>
 </div>
-<div class="transit" tabindex="0" style="left:35.5%;top:69.5%">&#9992;</div>
-<div class="tip transittip" style="left:35.5%;top:calc(69.5% - 90px)">
+<div class="transit" tabindex="0" onclick="toggleTip('ttip-3')" style="left:35.5%;top:69.5%">&#9992;</div>
+<div class="tip transittip" id="ttip-3" style="left:35.5%;top:calc(69.5% - 90px)">
 <p class="nm">Koh Tao &#8594; Phi Phi (4 tramos)</p>
 <ul><li>Ferry: 07:05 Mae Haad, Koh Tao &#8594; 08:30 Maenam Pier, Koh Samui</li><li>Vuelo PG265 Bangkok Airways: 12:30 Koh Samui USM &#8594; 13:20 Krabi KBV (0h50m)</li><li>Traslado: Black Tiger Tour taxi, Krabi Airport &#8594; East Railay Pier</li><li>Ferry Bundhaya Speed Boat: 15:00 Railay East Pier &#8594; 15:30 Koh Phi Phi Ton Sai Pier (30min)</li></ul>
 </div>
-<div class="transit" tabindex="0" style="left:33.0%;top:82.5%">&#9972;</div>
-<div class="tip transittip" style="left:33.0%;top:calc(82.5% - 90px)">
+<div class="transit" tabindex="0" onclick="toggleTip('ttip-4')" style="left:33.0%;top:82.5%">&#9972;</div>
+<div class="tip transittip" id="ttip-4" style="left:33.0%;top:calc(82.5% - 90px)">
 <p class="nm">Tigerline Travel — Ferry + Van</p>
 <ul><li>Dom 4 oct: salida 09:30 Koh Phi Phi Tonsai Pier &#8594; llegada 16:00 Koh Lipe Pattaya Beach &#8212; 6h30m</li></ul>
 </div>
-<div class="transit" tabindex="0" style="left:28.0%;top:78.25%">&#9972;</div>
-<div class="tip transittip" style="left:28.0%;top:calc(78.25% - 90px)">
+<div class="transit" tabindex="0" onclick="toggleTip('ttip-5')" style="left:28.0%;top:78.25%">&#9972;</div>
+<div class="tip transittip" id="ttip-5" style="left:28.0%;top:calc(78.25% - 90px)">
 <p class="nm">Ferry + Van (conexiones garantizadas)</p>
 <ul><li>Mar 6 oct: salida 09:30 Bundhaya Resort Pier, Koh Lipe &#8594; llegada 15:10 Ao Nang Hotel Transfer &#8212; 5h40m</li></ul>
 </div>
-<div class="transit" tabindex="0" style="left:41.5%;top:54.5%">&#9992;</div>
-<div class="tip transittip" style="left:41.5%;top:calc(54.5% + 18px)">
+<div class="transit" tabindex="0" onclick="toggleTip('ttip-6')" style="left:41.5%;top:54.5%">&#9992;</div>
+<div class="tip transittip" id="ttip-6" style="left:41.5%;top:calc(54.5% + 18px)">
 <p class="nm">NokAir DD547</p>
 <ul><li>Vuelo: salida Krabi KBV 18:50 &#8594; llegada Bangkok DMK 20:10</li></ul>
 </div>
 </div>
 </div></div></div>
-<p class="hint">Pasa el cursor (o toca en movil) sobre cada numero o icono de traslado para ver los detalles</p>
+<p class="hint">Pasa el cursor (o toca en movil) sobre cada numero o icono de traslado para ver los detalles. Hace click en el circulo para dejarlo fijo y poder clickear los links.</p>
 </div>
+<script>
+function toggleTip(id) {
+  var tip = document.getElementById(id);
+  if (!tip) return;
+  var wasPinned = tip.classList.contains('pinned');
+  document.querySelectorAll('.tip.pinned').forEach(function(t) { t.classList.remove('pinned'); });
+  if (!wasPinned) { tip.classList.add('pinned'); }
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.pin') && !e.target.closest('.transit') && !e.target.closest('.tip')) {
+    document.querySelectorAll('.tip.pinned').forEach(function(t) { t.classList.remove('pinned'); });
+  }
+});
+</script>
 </body>
 </html>
